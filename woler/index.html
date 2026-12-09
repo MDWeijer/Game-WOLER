@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>WOLER — Five weeks. One debt.</title>
+  <meta name="description" content="WOLER: a 2D open-city game. Work, gamble or steal to pay off your brother's debt in five weeks.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loading">Loading Woler…</div>
+
+  <canvas id="game"></canvas>
+
+  <!-- in-game UI -->
+  <div id="ui" style="display:none">
+    <div id="hud"></div>
+    <div id="toasts"></div>
+    <div id="flashes"></div>
+    <div id="objective"></div>
+    <div id="alertbar"></div>
+    <div id="jobpanel"></div>
+    <div id="prompt"></div>
+    <canvas id="minimap" width="180" height="180"></canvas>
+    <div id="keys-hint"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>E</kbd> interact · <kbd>F</kbd> pickpocket · <kbd>Tab</kbd> phone</div>
+    <div id="touch">
+      <div class="stick"><div class="knob"></div></div>
+      <div class="tbtns">
+        <button data-key="KeyE">E</button>
+        <button data-key="KeyF">F</button>
+        <button data-key="run">RUN</button>
+        <button data-key="Space">BRAKE</button>
+        <button data-key="Tab">📱</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="fade"></div>
+  <div id="busted"><span>BUSTED</span></div>
+  <div id="cinema"></div>
+
+  <!-- title screen -->
+  <div id="title">
+    <canvas id="title-bg"></canvas>
+    <div class="title-box">
+      <h1 class="title-logo">WOLER</h1>
+      <p class="tagline">Five weeks. One debt. Work, gamble — or steal.</p>
+      <div class="title-menu">
+        <button class="btn primary big" id="btn-new">New game</button>
+        <button class="btn big" id="btn-continue" disabled>Continue</button>
+        <button class="btn" id="btn-help">How to play</button>
+        <button class="btn" id="btn-credits">Credits</button>
+      </div>
+      <p class="muted small">Best with keyboard. Sound on 🔊</p>
+    </div>
+  </div>
+
+  <div id="endscreen"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/traffic.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/police.js"></script>
+  <script src="js/interiors.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/casino.js"></script>
+  <script src="js/jobs.js"></script>
+  <script src="js/robbery.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
